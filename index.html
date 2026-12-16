@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VERTANI · Редактор каруселей</title>
+<meta name="description" content="Соберите десять карточек из ссылки или текста. Свои фоны, правка каждого кадра и экспорт в PNG.">
+<meta name="referrer" content="no-referrer">
+<link rel="stylesheet" href="style.css">
+</head><body>
+<header><div class="bar"><strong><i></i>VERTANI</strong><span class="strap">Редактор каруселей</span><div class="spacer"></div>
+<a href="demo.html" target="_blank" rel="noopener" id="tour">▷ Как это работает</a>
+<button id="zip" class="strong" disabled>Скачать ZIP ↓</button></div></header>
+<main>
+<section id="work">
+<div class="row topline"><span class="eyebrow">СТУДИЯ &nbsp;/&nbsp; КАРУСЕЛИ</span><span id="mode">В браузере</span></div>
+<h1>Соберите карусель</h1>
+<div id="source">
+<div class="row tabs"><button id="linktab" aria-pressed="true">По ссылке</button><button id="manual" aria-pressed="false">Свой текст</button></div>
+<div id="importer">
+<div class="row"><input id="url" type="url" aria-label="Ссылка на материал" placeholder="https://telegra.ph/..." autocomplete="off"><button class="dark" id="fetch">Загрузить</button></div>
+<div class="note" id="help">Telegraph, открытый TXT или MD на GitHub Raw</div>
+</div>
+<div class="row picks"><span>Примеры</span><button id="cafe">Айс-латте</button><button id="writer">Утро автора</button></div>
+<label for="text">Исходный текст <span id="count"></span></label>
+<textarea id="text" placeholder="Вставьте абзацы статьи или загрузите пример по ссылке." maxlength="12000"></textarea>
+<div class="row" id="gen"><button class="strong" id="make">Собрать 10 карточек →</button><button id="ai">ИИ-рерайт</button></div>
+<div id="msg" role="status">Сейчас показан образец. Нажмите «Загрузить» или вставьте свой текст.</div>
+</div>
+<div id="editpanel" hidden>
+<div class="row"><button id="back">← К исходнику</button><span class="spacer"></span><button id="undo">Отменить сборку</button></div>
+<label for="heading">Заголовок карточки <span id="ord"></span></label>
+<textarea id="heading" maxlength="80" rows="2"></textarea>
+<label for="body">Основная мысль <span id="size"></span></label>
+<textarea id="body" maxlength="200" rows="4"></textarea>
+<div class="row"><button id="left">← Переместить</button><button id="right">Переместить →</button></div>
+<div class="note">Изменения видны сразу. Выберите следующий кадр на ленте.</div>
+</div>
+<div class="finish">
+<label for="credit">Оформление</label>
+<div class="row themes"><button id="t0" aria-pressed="true">Кофейня</button><button id="t1">Дневник</button><button id="t2">Графика</button><button id="upload">＋ Фоны</button></div>
+<input hidden multiple type="file" id="files" accept="image/png,image/jpeg,image/webp">
+<div class="row by"><input maxlength="32" id="credit" value="VERTANI" placeholder="Подпись на карточках"><button id="remove" hidden>Сбросить фото</button></div>
+<span class="note" id="bginfo">Можно загрузить одно фото на всю серию или до десяти по порядку.</span>
+</div>
+</section>
+<section id="stage">
+<div class="row controls"><b id="status">Пример</b><span class="spacer"></span><span>1080 × 1350</span><button id="png" disabled>PNG ↓</button></div>
+<div class="theater">
+<button class="arr" id="prev" aria-label="Предыдущий кадр">‹</button>
+<canvas id="card" width="1080" height="1350" aria-label="Текущая карточка"></canvas>
+<button class="arr" id="next" aria-label="Следующий кадр">›</button>
+</div>
+<div class="row under"><span id="num"></span><button id="edit">Изменить карточку ↗</button></div>
+<div id="strip" aria-label="Лента карточек"></div>
+</section>
+</main>
+<footer>VERTANI &nbsp; / &nbsp; MVP 1.0 <span>Скачайте результат до закрытия вкладки</span></footer>
+<dialog><h2 id="dh"></h2><p id="dt"></p><div class="row"><button id="cancel">Закрыть</button><a href="https://github.com/malexandro174-tech/vertani#local" id="install" target="_blank" rel="noopener">Инструкция ↗</a><button id="go" class="strong" hidden>Запустить</button></div></dialog>
+<script src="tools.js"></script><script src="app.js"></script>
+</body></html>
